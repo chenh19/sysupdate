@@ -17,18 +17,6 @@ done
 # notify start
 echo -e "${TEXT_YELLOW}Updating system...${TEXT_RESET}\n" && sleep 1
 
-# fix potential chrome repository i386 notice
-if [ -f /etc/apt/sources.list.d/google-chrome.sources ] ; then
-    if ! grep -q "Architectures: amd64" /etc/apt/sources.list.d/google-chrome.sources ; then
-        echo -e "Architectures: amd64" | sudo tee -a /etc/apt/sources.list.d/google-chrome.sources >/dev/null 2>&1
-    fi
-fi
-
-# apt update
-sudo apt update && sudo apt full-upgrade -y
-#sudo apt -t $(lsb_release -cs)-backports --with-new-pkgs upgrade -y
-sudo apt autoremove -y && sudo apt clean && echo ""
-
 # sysupdate update
 if ! dpkg -l | grep -q "^ii.*wget" ; then sudo apt install wget -y && sleep 1 ; fi
 if ! dpkg -l | grep -q "^ii.*desktop-file-utils" ; then sudo apt install desktop-file-utils -y && sleep 1 ; fi
@@ -43,6 +31,18 @@ if command -v conda &> /dev/null; then
     wget -q https://raw.githubusercontent.com/chenh19/sysupdate/refs/heads/main/.conda_update.sh -O ~/.conda_update.sh
     if ! grep -q "alias pyupdate='bash ~/.conda_update.sh'" ~/.bashrc ; then echo -e "alias pyupdate='bash ~/.conda_update.sh'" >> ~/.bashrc ; fi
 fi
+
+# fix potential chrome repository i386 notice
+if [ -f /etc/apt/sources.list.d/google-chrome.sources ] ; then
+    if ! grep -q "Architectures: amd64" /etc/apt/sources.list.d/google-chrome.sources ; then
+        echo -e "Architectures: amd64" | sudo tee -a /etc/apt/sources.list.d/google-chrome.sources >/dev/null 2>&1
+    fi
+fi
+
+# apt update
+sudo apt update && sudo apt full-upgrade -y
+#sudo apt -t $(lsb_release -cs)-backports --with-new-pkgs upgrade -y
+sudo apt autoremove -y && sudo apt clean && echo ""
 
 # grub update
 if grep -q "GRUB_TIMEOUT=0" /etc/default/grub ; then sudo sed -i 's+GRUB_TIMEOUT=0+GRUB_TIMEOUT=1+g' /etc/default/grub && sudo update-grub ; fi
