@@ -1,5 +1,5 @@
 # System update commands
-*Current version: v3.4.0*
+*Current version: v3.4.1*
 
 ## Introduction
 - This tool streamlines system updates for Debian and derivative systems.
