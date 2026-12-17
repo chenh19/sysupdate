@@ -57,4 +57,4 @@ if grep -q "GRUB_TIMEOUT=30" /etc/default/grub ; then sudo sed -i 's+GRUB_TIMEOU
 
 # notify end
 echo -e "${TEXT_GREEN}System up to date!${TEXT_RESET}\n"
-[ -f ~/.update.sh.tmp ] && mv ~/.update.sh.tmp ~/.update.sh && sleep 1
+if [ -f ~/.update.sh.tmp ] && bash -n ~/.update.sh.tmp 2>/dev/null; then mv ~/.update.sh.tmp ~/.update.sh && sleep 1; else rm -f ~/.update.sh.tmp; fi
