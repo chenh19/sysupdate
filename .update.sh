@@ -56,6 +56,5 @@ if grep -q "GRUB_TIMEOUT=30" /etc/default/grub ; then sudo sed -i 's+GRUB_TIMEOU
 [ -f ~/.size-restore.sh ] && bash ~/.size-restore.sh >/dev/null 2>&1
 
 # notify end
-echo -e "${TEXT_GREEN}System up to date!${TEXT_RESET}\n"
+echo -e "${TEXT_GREEN}System up to date!${TEXT_RESET}\n" && sleep 1
 if [ -s ~/.update.sh.tmp ] && bash -n ~/.update.sh.tmp 2>/dev/null; then mv ~/.update.sh.tmp ~/.update.sh ; else rm -f ~/.update.sh.tmp; fi
-sleep 1
